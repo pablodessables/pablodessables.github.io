@@ -553,6 +553,24 @@
     .cta-group .btn svg { margin-right: 0.5rem; vertical-align: -3px; }
     @media (max-width: 640px) { .cta-group { width: 100%; } .cta-group .btn { width: 100%; justify-content: center; } }
 
+    /* ── PHOTO ── */
+    .about-with-photo { display: flex; gap: 1.6rem; align-items: center; }
+    .about-photo {
+      margin: 0;
+      flex-shrink: 0;
+      width: 170px;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(207,17,17,0.45);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.45), 0 0 0 4px rgba(255,255,255,0.03);
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+    @media (max-width: 640px) {
+      .about-with-photo { flex-direction: column; text-align: left; }
+      .about-photo { width: 150px; }
+    }
+
     /* ── FOOTER ── */
     .footer {
       padding: 1.5rem 0 2rem;
@@ -614,7 +632,10 @@
         </div>
 
         <div class="about-grid">
-          <div class="about-box">
+          <div class="about-box about-with-photo">
+            <figure class="about-photo">
+              <img src="photo-pablo.jpg" alt="Photo de Pablo Dessables" loading="lazy" />
+            </figure>
             <p>Je suis étudiant en informatique et j'aime comprendre comment les systèmes fonctionnent, résoudre des problèmes concrets et développer des projets propres et cohérents. J'accorde beaucoup d'importance à la clarté, à la précision et à la progression. À travers ce portfolio, je souhaite présenter mon profil de manière professionnelle, simple et fidèle à ma personnalité.</p>
           </div>
 
