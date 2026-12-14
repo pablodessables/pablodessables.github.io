@@ -522,6 +522,10 @@
       will-change: transform;
     }
 
+    .cta-group { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+    .cta-group .btn svg { margin-right: 0.5rem; vertical-align: -3px; }
+    @media (max-width: 640px) { .cta-group { width: 100%; } .cta-group .btn { width: 100%; justify-content: center; } }
+
     /* ── FOOTER ── */
     .footer {
       padding: 1.5rem 0 2rem;
@@ -566,7 +570,6 @@
       <nav>
         <a href="index.html">Accueil</a>
         <a href="projets.html">Projets</a>
-        <a href="cv.html">CV</a>
         <a href="moi.html" class="active">Qui suis-je</a>
         <a href="moi.html#contact">Contact</a>
       </nav>
@@ -574,85 +577,6 @@
   </header>
 
   <main>
-    <section id="competences">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">Compétences</div>
-            <h2>Outils</h2>
-          </div>
-          <p>Des bases solides qui évoluent en continu à travers ma formation, mes exercices et mes projets personnels.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill">
-            <div class="skill-top"><strong>Python</strong><span>50%</span></div>
-            <div class="bar"><i style="width: 50%"></i></div>
-          </div>
-          <div class="skill">
-            <div class="skill-top"><strong>SQL</strong><span>30%</span></div>
-            <div class="bar"><i style="width: 30%"></i></div>
-          </div>
-          <div class="skill">
-            <div class="skill-top"><strong>SAS</strong><span>20%</span></div>
-            <div class="bar"><i style="width: 20%"></i></div>
-          </div>
-          <div class="skill">
-            <div class="skill-top"><strong>R</strong><span>15%</span></div>
-            <div class="bar"><i style="width: 15%"></i></div>
-          </div>
-        </div>
-
-        <!-- ── LANGUES ── -->
-        <div class="section-header" style="margin-top: 3rem; margin-bottom: 0;">
-          <div>
-            <h2>Langues</h2>
-          </div>
-          <p>Les langues dans lesquelles je peux lire, écrire et m'exprimer.</p>
-        </div>
-
-        <div class="languages-grid">
-          <div class="lang-card">
-            <span class="lang-flag">FR</span>
-            <div class="lang-info">
-              <div class="lang-name">Français</div>
-              <div class="lang-label">Langue maternelle</div>
-            </div>
-            <span class="lang-badge">C2</span>
-          </div>
-
-          <div class="lang-card">
-            <span class="lang-flag">EN</span>
-            <div class="lang-info">
-              <div class="lang-name">Anglais</div>
-              <div class="lang-label">Intermédiaire</div>
-            </div>
-            <span class="lang-badge">B2</span>
-          </div>
-
-          <div class="lang-card">
-            <span class="lang-flag">ES</span>
-            <div class="lang-info">
-              <div class="lang-name">Espagnol</div>
-              <div class="lang-label">Notions</div>
-            </div>
-            <span class="lang-badge">A2</span>
-          </div>
-
-          <div class="lang-card">
-            <span class="lang-flag">CH</span>
-            <div class="lang-info">
-              <div class="lang-name">Chinois</div>
-              <div class="lang-label">Notions</div>
-            </div>
-            <span class="lang-badge">A2</span>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
     <section id="apropos">
       <div class="container">
         <div class="section-header">
@@ -697,6 +621,111 @@
       </div>
     </section>
 
+    <section id="langues">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Langues</div>
+            <h2>Langues</h2>
+          </div>
+          <p>Les langues dans lesquelles je peux lire, écrire et m'exprimer.</p>
+        </div>
+
+        <div class="languages-grid">
+          <div class="lang-card">
+            <span class="lang-flag">FR</span>
+            <div class="lang-info">
+              <div class="lang-name">Français</div>
+              <div class="lang-label">Langue maternelle</div>
+            </div>
+            <span class="lang-badge">C2</span>
+          </div>
+
+          <div class="lang-card">
+            <span class="lang-flag">EN</span>
+            <div class="lang-info">
+              <div class="lang-name">Anglais</div>
+              <div class="lang-label">Intermédiaire</div>
+            </div>
+            <span class="lang-badge">B2</span>
+          </div>
+
+          <div class="lang-card">
+            <span class="lang-flag">ES</span>
+            <div class="lang-info">
+              <div class="lang-name">Espagnol</div>
+              <div class="lang-label">Notions</div>
+            </div>
+            <span class="lang-badge">A2</span>
+          </div>
+
+          <div class="lang-card">
+            <span class="lang-flag">CH</span>
+            <div class="lang-info">
+              <div class="lang-name">Chinois</div>
+              <div class="lang-label">Notions</div>
+            </div>
+            <span class="lang-badge">A2</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Compétences</div>
+            <h2>Outils</h2>
+          </div>
+          <p>Des bases solides qui évoluent en continu à travers ma formation, mes exercices et mes projets personnels.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill">
+            <div class="skill-top"><strong>Python</strong><span>50%</span></div>
+            <div class="bar"><i style="width: 50%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><strong>SQL</strong><span>30%</span></div>
+            <div class="bar"><i style="width: 30%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><strong>SAS</strong><span>20%</span></div>
+            <div class="bar"><i style="width: 20%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><strong>R</strong><span>15%</span></div>
+            <div class="bar"><i style="width: 15%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Parcours</div>
+            <h2>Mon CV</h2>
+          </div>
+          <p>Consulte mon CV en ligne ou télécharge-le au format PDF.</p>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <h3>CV de Pablo Dessables</h3>
+            <p>Étudiant en BUT Science des Données à Niort.</p>
+          </div>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="cv.pdf" download="CV_Pablo_Dessables.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg> Télécharger le CV</a>
+            <a class="btn btn-secondary" href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg> Voir dans un nouvel onglet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="container">
         <div class="section-header">
@@ -710,9 +739,12 @@
         <div class="contact-box">
           <div>
             <h3>Disponible pour échanger</h3>
-            <p>Tu peux remplacer ce texte par ton adresse mail, ton GitHub, ton LinkedIn ou toute autre information utile.</p>
+            <p>pablodessables4@gmail.com</p>
           </div>
-          <a class="btn btn-primary" href="mailto:tonemail@example.com">M'envoyer un message</a>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="mailto:pablodessables4@gmail.com">M'envoyer un mail</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
       </div>
     </section>
