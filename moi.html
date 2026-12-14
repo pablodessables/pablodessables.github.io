@@ -314,6 +314,28 @@
     .skill-top strong { font-size: 0.96rem; text-transform: uppercase; letter-spacing: 0.03em; }
     .skill-top span { color: var(--red); font-weight: 600; font-size: 0.9rem; }
 
+    /* étoiles remplies partiellement : --r = note sur 5 (ex. 3.3) */
+    .stars {
+      --size: 24px;
+      --r: 0;
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+      width: calc(var(--size) * 5);
+      height: var(--size);
+      background: rgba(255,255,255,0.18);
+      -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l2.95 6.2 6.8.9-5 4.7 1.3 6.7L12 17.4 5.95 20.7l1.3-6.7-5-4.7 6.8-.9z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+              mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l2.95 6.2 6.8.9-5 4.7 1.3 6.7L12 17.4 5.95 20.7l1.3-6.7-5-4.7 6.8-.9z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+    }
+    .stars::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--r) / 5 * 100%);
+      background: linear-gradient(90deg, #ff4d4d, #cf1111);
+    }
+    .skill-top { margin-bottom: 0; }
+
     .bar {
       width: 100%;
       height: 7px;
@@ -357,10 +379,15 @@
     }
 
     .lang-flag {
-      font-size: 2rem;
-      line-height: 1;
+      width: 44px;
+      height: 30px;
       flex-shrink: 0;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 4px 10px rgba(0,0,0,0.35);
+      display: block;
     }
+    .lang-flag svg { width: 100%; height: 100%; display: block; }
 
     .lang-info { flex: 1; min-width: 0; }
 
@@ -571,7 +598,6 @@
         <a href="index.html">Accueil</a>
         <a href="projets.html">Projets</a>
         <a href="moi.html" class="active">Qui suis-je</a>
-        <a href="moi.html#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -633,7 +659,7 @@
 
         <div class="languages-grid">
           <div class="lang-card">
-            <span class="lang-flag">FR</span>
+            <span class="lang-flag" role="img" aria-label="Drapeau FR"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span>
             <div class="lang-info">
               <div class="lang-name">Français</div>
               <div class="lang-label">Langue maternelle</div>
@@ -642,7 +668,7 @@
           </div>
 
           <div class="lang-card">
-            <span class="lang-flag">EN</span>
+            <span class="lang-flag" role="img" aria-label="Drapeau EN"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg></span>
             <div class="lang-info">
               <div class="lang-name">Anglais</div>
               <div class="lang-label">Intermédiaire</div>
@@ -651,7 +677,7 @@
           </div>
 
           <div class="lang-card">
-            <span class="lang-flag">ES</span>
+            <span class="lang-flag" role="img" aria-label="Drapeau ES"><svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg></span>
             <div class="lang-info">
               <div class="lang-name">Espagnol</div>
               <div class="lang-label">Notions</div>
@@ -660,7 +686,7 @@
           </div>
 
           <div class="lang-card">
-            <span class="lang-flag">CH</span>
+            <span class="lang-flag" role="img" aria-label="Drapeau CH"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><polygon fill="#FFDE00" points="5,2.2 6.2,5.6 9.8,5.6 6.9,7.7 8,11.1 5,9 2,11.1 3.1,7.7 0.2,5.6 3.8,5.6"/><g fill="#FFDE00"><polygon points="10,1.5 10.5,2.9 12,2.9 10.8,3.8 11.2,5.2 10,4.4 8.8,5.2 9.2,3.8 8,2.9 9.5,2.9" transform="rotate(20 10 3.5)"/><polygon points="12,4 12.5,5.4 14,5.4 12.8,6.3 13.2,7.7 12,6.9 10.8,7.7 11.2,6.3 10,5.4 11.5,5.4" transform="rotate(45 12 6)"/><polygon points="12,8 12.5,9.4 14,9.4 12.8,10.3 13.2,11.7 12,10.9 10.8,11.7 11.2,10.3 10,9.4 11.5,9.4" transform="rotate(70 12 10)"/><polygon points="10,10.5 10.5,11.9 12,11.9 10.8,12.8 11.2,14.2 10,13.4 8.8,14.2 9.2,12.8 8,11.9 9.5,11.9" transform="rotate(90 10 12.5)"/></g></svg></span>
             <div class="lang-info">
               <div class="lang-name">Chinois</div>
               <div class="lang-label">Notions</div>
@@ -684,20 +710,16 @@
 
         <div class="skills-grid">
           <div class="skill">
-            <div class="skill-top"><strong>Python</strong><span>50%</span></div>
-            <div class="bar"><i style="width: 50%"></i></div>
+            <div class="skill-top"><strong>Python</strong><span class="stars" style="--r: 3.5" role="img" aria-label="3,5 sur 5" title="3,5 / 5"></span></div>
           </div>
           <div class="skill">
-            <div class="skill-top"><strong>SQL</strong><span>30%</span></div>
-            <div class="bar"><i style="width: 30%"></i></div>
+            <div class="skill-top"><strong>SQL</strong><span class="stars" style="--r: 2.5" role="img" aria-label="2,5 sur 5" title="2,5 / 5"></span></div>
           </div>
           <div class="skill">
-            <div class="skill-top"><strong>SAS</strong><span>20%</span></div>
-            <div class="bar"><i style="width: 20%"></i></div>
+            <div class="skill-top"><strong>SAS</strong><span class="stars" style="--r: 1.5" role="img" aria-label="1,5 sur 5" title="1,5 / 5"></span></div>
           </div>
           <div class="skill">
-            <div class="skill-top"><strong>R</strong><span>15%</span></div>
-            <div class="bar"><i style="width: 15%"></i></div>
+            <div class="skill-top"><strong>R</strong><span class="stars" style="--r: 1.5" role="img" aria-label="1,5 sur 5" title="1,5 / 5"></span></div>
           </div>
         </div>
       </div>
